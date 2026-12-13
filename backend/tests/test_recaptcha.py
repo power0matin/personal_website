@@ -1,8 +1,12 @@
 import os
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from services.recaptcha import verify_recaptcha
 
