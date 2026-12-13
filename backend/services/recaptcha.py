@@ -16,6 +16,8 @@ def verify_recaptcha(token: str | None) -> bool:
         )
         response.raise_for_status()
         result = response.json()
+        if not isinstance(result, dict):
+            return False
         score = float(result.get("score", 0) or 0)
     except (requests.RequestException, ValueError, TypeError):
         return False
