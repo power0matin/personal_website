@@ -1,0 +1,22 @@
+name: Backend safety tests
+
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependency
+        run: python -m pip install requests
+      - name: Compile backend
+        run: python -m compileall -q backend
+      - name: Test reCAPTCHA timeout and error handling
+        run: python -m unittest discover -s backend/tests -p 'test_*.py' -v

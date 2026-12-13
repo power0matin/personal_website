@@ -1,14 +1,12 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_mail import Mail
-from dotenv import load_dotenv
 from config import Config
 from email.sender import send_contact_email
 from services.recaptcha import verify_recaptcha
 
 app = Flask(__name__)
 CORS(app, origins=["https://yourdomain.com", "http://localhost:3000"])
-load_dotenv()
 
 # Mail config
 app.config.from_object(Config)
